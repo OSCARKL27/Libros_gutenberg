@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto PySpark</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+    <h1>Libros de Gutenberg con PySpark</h1>
+    <section class="tarjeta">
+        <h2>1. Descargar libros</h2>
+        <p>Descarga los primeros libros (en .txt) del Top 100 de Gutenberg.</p>
+        <form action="/descargar" method="post">
+            <label>¿Cuántos libros?
+                <input type="number" name="n" min="1" max="100" value="10" required>
+            </label>
+            <button type="submit">Descargar</button>
+        </form>
+        {% if mensaje_descarga %}<p class="mensaje">{{ mensaje_descarga }}</p>{% endif %}
+        <p class="nota">Libros en la carpeta: {{ descargados|length }}</p>
+    </section>
+</body>
+</html>
