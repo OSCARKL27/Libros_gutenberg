@@ -1,5 +1,5 @@
 # =====================================================================
-# app.py  Pagina con fastapi
+# app.py  - Pagina fastapi
 # Para abrirla (dentro de la carpeta del proyecto):
 #     uvicorn app:app --reload
 # y en el navegador entra a:  http://127.0.0.1:8000
@@ -19,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from descargas import descargar_libros, libros_descargados
+from similitudes import calcular_modelo
 
 CARPETA = os.path.dirname(os.path.abspath(__file__))
 
@@ -47,6 +48,17 @@ def descargar(request: Request, n: int = Form(...)):
     except Exception as error:
         mensaje = f"Error al descargar: {error}"
     return mostrar_pagina(request, mensaje_descarga=mensaje)
+
+
+# ---------------- llama a calcular la matriz de similitudes ----------------
+@app.post("/calcular", response_class=HTMLResponse)
+def calcular(request: Request):
+    try:
+        total = calcular_modelo()
+        mensaje = f"Listo: se calcularon los pesos y la matriz de {total} libros."
+    except Exception as error:
+        mensaje = f"Error: {error}"
+    return mostrar_pagina(request, mensaje_calculo=mensaje)
 
 
 # Tambien se puede abrir con:  python app.py

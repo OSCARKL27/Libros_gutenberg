@@ -21,7 +21,7 @@ CARPETA = os.path.dirname(os.path.abspath(__file__))
 CARPETA_LIBROS = os.path.join(CARPETA, "libros")
 
 # Gutenberg pide que nos identifiquemos
-HEADERS = {"User-Agent": "ProyectoPySpark-Escolar/1.0""(estudiante UAS; contacto: windedwriter@gmail.com)"}
+HEADERS = {"User-Agent": "ProyectoPySpark-Escolar/1.0 (estudiante UAS; contacto: windedwriter@gmail.com)"}
 
 
 def obtener_top100():

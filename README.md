@@ -31,3 +31,17 @@ Con `requests` y `BeautifulSoup` se lee la página del Top 100, se toma la
 lista "Top 100 EBooks yesterday" y, por cada libro, se entra a su página para
 encontrar el link de la versión `.txt`. Los libros se guardan en `libros/`.
 No usa PySpark.
+
+### Parte 2: matriz de similitudes (`similitudes.py`)
+Con DataFrames de PySpark:
+1. Todo a minúsculas, se quitan los signos de `string.punctuation` y las
+   stopwords en inglés de `nltk`.
+2. `TF = veces que sale la palabra / total de palabras del libro`
+3. `IDF = ln(N / DF + 1)` donde `N` es el número de libros y `DF` en cuántos
+   libros aparece la palabra.
+4. `peso = TF * IDF` (vector de pesos de cada libro).
+5. Similitud coseno entre cada par de libros: `(A · B) / (|A| |B|)`.
+
+Se guarda en disco:
+- `modelo/pesos/<libro>.json`: el vector de pesos del libro, de mayor a menor.
+- `modelo/similitudes.json`: la lista de libros y la matriz N x N.

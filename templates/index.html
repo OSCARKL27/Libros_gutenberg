@@ -8,6 +8,7 @@
 </head>
 <body>
     <h1>Libros de Gutenberg con PySpark</h1>
+
     <section class="tarjeta">
         <h2>1. Descargar libros</h2>
         <p>Descarga los primeros libros (en .txt) del Top 100 de Gutenberg.</p>
@@ -19,6 +20,14 @@
         </form>
         {% if mensaje_descarga %}<p class="mensaje">{{ mensaje_descarga }}</p>{% endif %}
         <p class="nota">Libros en la carpeta: {{ descargados|length }}</p>
+    </section>
+    <section class="tarjeta">
+        <h2>2. Calcular la matriz de similitudes</h2>
+        <p>PySpark calcula los vectores de pesos (TF-IDF) y la matriz de similitudes, y los guarda en la carpeta <code>modelo</code>.</p>
+        <form action="/calcular" method="post">
+            <button type="submit">Calcular</button>
+        </form>
+        {% if mensaje_calculo %}<p class="mensaje">{{ mensaje_calculo }}</p>{% endif %}
     </section>
 </body>
 </html>
