@@ -45,3 +45,7 @@ Con DataFrames de PySpark:
 Se guarda en disco:
 - `modelo/pesos/<libro>.json`: el vector de pesos del libro, de mayor a menor.
 - `modelo/similitudes.json`: la lista de libros y la matriz N x N.
+
+### Parte 3: describir un libro (`palabras.py`)
+Lee `modelo/pesos/<libro>.json` y regresa las primeras `n` palabras (las de
+mayor peso).

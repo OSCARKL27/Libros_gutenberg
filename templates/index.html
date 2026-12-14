@@ -8,7 +8,6 @@
 </head>
 <body>
     <h1>Libros de Gutenberg con PySpark</h1>
-
     <section class="tarjeta">
         <h2>1. Descargar libros</h2>
         <p>Descarga los primeros libros (en .txt) del Top 100 de Gutenberg.</p>
@@ -28,6 +27,35 @@
             <button type="submit">Calcular</button>
         </form>
         {% if mensaje_calculo %}<p class="mensaje">{{ mensaje_calculo }}</p>{% endif %}
+    </section>
+    <section class="tarjeta">
+        <h2>3. Describir un libro</h2>
+        {% if libros_modelo %}
+        <form action="/describir" method="post">
+            <label>Libro
+                <select name="libro">
+                    {% for libro in libros_modelo %}
+                    <option value="{{ libro }}" {% if libro == libro_descrito %}selected{% endif %}>{{ libro }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>¿Cuántas palabras?
+                <input type="number" name="n" min="1" max="100" value="10" required>
+            </label>
+            <button type="submit">Describir</button>
+        </form>
+        {% else %}
+        <p class="nota">Primero descarga libros y presiona "Calcular".</p>
+        {% endif %}
+
+        {% if palabras %}
+        <h3>Palabras de: {{ libro_descrito }}</h3>
+        <ol class="resultados">
+            {% for palabra, peso in palabras %}
+            <li><span class="palabra">{{ palabra }}</span> <span class="valor">{{ "%.5f"|format(peso) }}</span></li>
+            {% endfor %}
+        </ol>
+        {% endif %}
     </section>
 </body>
 </html>

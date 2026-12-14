@@ -20,6 +20,7 @@ from fastapi.templating import Jinja2Templates
 
 from descargas import descargar_libros, libros_descargados
 from similitudes import calcular_modelo
+from palabras import libros_con_modelo, palabras_representativas
 
 CARPETA = os.path.dirname(os.path.abspath(__file__))
 
@@ -31,6 +32,7 @@ plantillas = Jinja2Templates(directory=os.path.join(CARPETA, "templates"))
 def mostrar_pagina(request, **datos):
     """Dibuja index.html con los datos que le pasemos."""
     datos["descargados"] = libros_descargados()
+    datos["libros_modelo"] = libros_con_modelo()
     return plantillas.TemplateResponse(request, "index.html", datos)
 
 
@@ -59,6 +61,13 @@ def calcular(request: Request):
     except Exception as error:
         mensaje = f"Error: {error}"
     return mostrar_pagina(request, mensaje_calculo=mensaje)
+
+
+# ---------------- llama a describir un libro ----------------
+@app.post("/describir", response_class=HTMLResponse)
+def describir(request: Request, libro: str = Form(...), n: int = Form(...)):
+    palabras = palabras_representativas(libro, n)
+    return mostrar_pagina(request, libro_descrito=libro, palabras=palabras)
 
 
 # Tambien se puede abrir con:  python app.py
