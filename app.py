@@ -21,6 +21,7 @@ from fastapi.templating import Jinja2Templates
 from descargas import descargar_libros, libros_descargados
 from similitudes import calcular_modelo
 from palabras import libros_con_modelo, palabras_representativas
+from recomendaciones import recomendar
 
 CARPETA = os.path.dirname(os.path.abspath(__file__))
 
@@ -68,6 +69,13 @@ def calcular(request: Request):
 def describir(request: Request, libro: str = Form(...), n: int = Form(...)):
     palabras = palabras_representativas(libro, n)
     return mostrar_pagina(request, libro_descrito=libro, palabras=palabras)
+
+
+# ---------------- llama a recomendar libros ----------------
+@app.post("/recomendar", response_class=HTMLResponse)
+def recomendar_libros(request: Request, libro: str = Form(...), n: int = Form(...)):
+    recomendados = recomendar(libro, n)
+    return mostrar_pagina(request, libro_gusta=libro, recomendados=recomendados)
 
 
 # Tambien se puede abrir con:  python app.py

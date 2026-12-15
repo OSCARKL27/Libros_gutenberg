@@ -57,5 +57,34 @@
         </ol>
         {% endif %}
     </section>
+    <section class="tarjeta">
+        <h2>4. Recomendar libros</h2>
+        {% if libros_modelo %}
+        <form action="/recomendar" method="post">
+            <label>¿Qué libro te gusta?
+                <select name="libro">
+                    {% for libro in libros_modelo %}
+                    <option value="{{ libro }}" {% if libro == libro_gusta %}selected{% endif %}>{{ libro }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>¿Cuántos libros?
+                <input type="number" name="n" min="1" max="{{ libros_modelo|length - 1 }}" value="3" required>
+            </label>
+            <button type="submit">Recomendar</button>
+        </form>
+        {% else %}
+        <p class="nota">Primero descarga libros y presiona "Calcular".</p>
+        {% endif %}
+
+        {% if recomendados %}
+        <h3>Si te gustó {{ libro_gusta }}, te recomendamos:</h3>
+        <ol class="resultados">
+            {% for libro, similitud in recomendados %}
+            <li><span class="palabra">{{ libro }}</span> <span class="valor">{{ "%.1f"|format(similitud * 100) }}% parecido</span></li>
+            {% endfor %}
+        </ol>
+        {% endif %}
+    </section>
 </body>
 </html>

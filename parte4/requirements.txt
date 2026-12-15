@@ -1,8 +1,0 @@
-requests
-beautifulsoup4
-nltk
-pyspark
-fastapi
-uvicorn
-jinja2
-python-multipart

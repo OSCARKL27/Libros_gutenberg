@@ -49,3 +49,7 @@ Se guarda en disco:
 ### Parte 3: describir un libro (`palabras.py`)
 Lee `modelo/pesos/<libro>.json` y regresa las primeras `n` palabras (las de
 mayor peso).
+
+### Parte 4: recomendar libros (`recomendaciones.py`)
+Lee `modelo/similitudes.json`, toma la fila del libro elegido, quita el mismo
+libro y regresa los `n` con mayor similitud.
